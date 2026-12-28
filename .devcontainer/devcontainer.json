@@ -6,7 +6,7 @@
   "mounts": [
     "source=${devcontainerId}-venv,target=${containerWorkspaceFolder}/.venv,type=volume"
   ],
-  "postCreateCommand": "sudo chown vscode:vscode .venv && git config --global --add safe.directory ${containerWorkspaceFolder} && uv sync --all-groups",
+  "postCreateCommand": "sudo chown vscode:vscode .venv && git config --global --add safe.directory ${containerWorkspaceFolder} && uv sync --all-groups && uv run prek install --git-dir .git --hook-command 'uv run prek'",
   "customizations": {
     "vscode": {
       "settings": {

@@ -160,3 +160,15 @@ checks from the development environment:
 uv run ruff check       # lint
 uv run ruff format      # apply formatting (--check to verify only)
 ```
+
+A [`prek`](https://prek.j178.dev/) pre-commit hook runs `ruff check` on the staged
+Python files. Install it once per clone (the dev container does this on creation):
+
+```bash
+uv run prek install --git-dir .git --hook-command "uv run prek"
+```
+
+`--git-dir` writes a script to `.git/hooks`, which every Git version runs, instead of
+registering the hook in the Git config, which only Git 2.54 and later read.
+`--hook-command` lets the host and the dev container each start `prek` from their
+own virtual environment.

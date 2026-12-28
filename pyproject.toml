@@ -44,6 +44,7 @@ midorianki = "midorianki.__main__:main"
 
 [dependency-groups]
 dev = [
+    "prek>=0.6.2",
     "ruff>=0.16.4",
 ]
 
