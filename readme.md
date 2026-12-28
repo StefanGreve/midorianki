@@ -145,6 +145,13 @@ uv sync --all-groups
 
 Run the application from this environment with `uv run midorianki <args>`.
 
+Alternatively, open the repository in the dev container defined in `.devcontainer/`,
+which runs `uv sync --all-groups` on creation. Its virtual environment lives on a
+named volume, so it never collides with a `.venv` created on the host. Inside the
+container, `127.0.0.1` refers to the container itself; to reach AnkiConnect on the
+host, pass `--host host.docker.internal` and set AnkiConnect's `webBindAddress` to
+`0.0.0.0`.
+
 Public functions are documented with
 [Google-style docstrings](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings). [`ruff`](https://docs.astral.sh/ruff/) enforces linting (including the docstring convention) and formatting; its configuration lives in `pyproject.toml`. Run the
 checks from the development environment:
