@@ -1,22 +1,15 @@
-<h1 align="center">MidoriAnki</h1>
+<div align="center">
 
-<p align="center">
-    <a href="https://github.com/StefanGreve/midorianki/actions/workflows/python-app.yml" title="Continuous Integration" target="_blank">
-        <img src="https://github.com/StefanGreve/midorianki/actions/workflows/python-app.yml/badge.svg">
-    </a>
-    <a href="https://github.com/StefanGreve/midorianki/actions/workflows/codeql-analysis.yml" title="CodeQL Analysis" target="_blank">
-        <img src="https://github.com/StefanGreve/midorianki/actions/workflows/codeql-analysis.yml/badge.svg">
-    </a>
-    <a href="https://github.com/StefanGreve/midorianki" title="Release Version">
-        <img src="https://img.shields.io/badge/Release-4.1.0-blue">
-    </a>
-    <a title="Supported Python Versions">
-        <img src="https://img.shields.io/badge/Python-3.11%20--%203.14-blue">
-    </a>
-    <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" title="License Information" target="_blank" rel="noopener noreferrer">
-        <img src="https://img.shields.io/badge/License-GPLv3-blue.svg">
-    </a>
-</p>
+# MidoriAnki
+
+[![Build][build-badge]][build-workflow]
+[![CodeQL][codeql-badge]][codeql-workflow]
+[![Release][release-badge]][release-workflow]
+[![Version][version-badge]][releases]
+[![Python][python-badge]][python-download]
+![Platform][platform-badge]
+[![License][license-badge]][license]
+</div>
 
 This project is a CLI that converts CSV files from
 [Midori](https://apps.apple.com/us/app/midori-japanese-dictionary/id385231773)
@@ -166,3 +159,17 @@ make clean      # removes dist/ and the global uv tool
 ```
 
 Apply the formatting with `uv run ruff format`.
+
+[build-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/python-app.yml/badge.svg
+[build-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/python-app.yml
+[codeql-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/codeql-analysis.yml/badge.svg
+[codeql-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/codeql-analysis.yml
+[release-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/python-release.yml/badge.svg?event=push
+[release-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/python-release.yml
+[version-badge]: https://img.shields.io/github/v/release/StefanGreve/midorianki
+[releases]: https://github.com/StefanGreve/midorianki/releases
+[python-badge]: https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB
+[python-download]: https://www.python.org/downloads/
+[platform-badge]: https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey
+[license-badge]: https://img.shields.io/github/license/StefanGreve/midorianki?color=green
+[license]: LICENSE
