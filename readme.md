@@ -40,10 +40,10 @@ For the usage, the configuration and the development setup, see the
 [release-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/python-release.yml
 [pypi-publish-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/pypi-publish.yml/badge.svg?event=push
 [pypi-publish-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/pypi-publish.yml
-[pypi-badge]: https://img.shields.io/pypi/v/midorianki
+[pypi-badge]: https://img.shields.io/pypi/v/midorianki?label=PyPI
 [pypi-project]: https://pypi.org/project/midorianki/
 [python-badge]: https://img.shields.io/pypi/pyversions/midorianki
 [python-download]: https://www.python.org/downloads/
 [platform-badge]: https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey
-[license-badge]: https://img.shields.io/github/license/StefanGreve/midorianki
-[license]: LICENSE
+[license-badge]: https://img.shields.io/pypi/l/midorianki
+[license]: https://github.com/StefanGreve/midorianki/blob/master/LICENSE
