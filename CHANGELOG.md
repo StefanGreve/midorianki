@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 4.1.0 (WIP)
+## Version 4.1.0 (29 Dec 2026)
 
 ### Added
 
@@ -8,6 +8,17 @@
   `uv tool install midorianki`.
 - A `MIDORIANKI_ENABLE_FILELOGGER` environment variable. Set it to `1` to write detailed records to
   `midorianki.log`; when unset, no log file is written.
+- A documentation site at <https://stefangreve.github.io/midorianki/>, built with
+  [Gelyn](https://stefangreve.github.io/gelyn/), with pages for usage, configuration and development.
+- `convert` logs the deck ID and the note type ID at debug level, which only the file logger records.
+- A dev container in `.devcontainer/` with `uv`, and a `Makefile` with `setup`, `lint`, `build`, `install`, `docs`
+  and `clean` targets.
+- [`prek`](https://prek.j178.dev/) to the `dev` dependency group, with a pre-commit hook that runs `ruff check`.
+  `make setup` installs the hook.
+- GitHub issue forms for bug reports and feature requests, and a pull request template.
+- A Dependabot configuration that proposes updates for the `uv` dependencies and the GitHub Actions every two
+  months.
+- CodeQL analysis of the GitHub Actions workflows, next to the Python sources.
 
 ### Changed
 
@@ -19,6 +30,10 @@
   `MIDORIANKI_ENABLE_FILELOGGER=1`.
 - The log file is renamed from `error.log` to `midorianki.log`, since it records messages of every level, not
   only errors. An `error.log` left behind by earlier versions is not removed.
+- Moved the usage, configuration and development instructions from the readme into the documentation site.
+- Bumped the GitHub Actions workflows: `actions/checkout` from v5 to v7, and `astral-sh/setup-uv` from v5 to
+  v10.4.2. `setup-uv` is pinned to an exact version, since it no longer publishes major version tags.
+- The workflows declare the token permissions they need, and no longer keep the Git token after checkout.
 
 ## Version 4.0.0 (28 Aug 2026)
 
