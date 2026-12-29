@@ -3,6 +3,7 @@ title: Configuration
 date: 2026-12-28
 description: The environment variables of MidoriAnki and the location of its log file.
 navigationOrder: 2
+enableSyntaxHighlighting: true
 ---
 
 # Configuration

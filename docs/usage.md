@@ -3,6 +3,7 @@ title: Usage
 date: 2026-12-28
 description: Convert a CSV file into an Anki deck, import the deck through AnkiConnect, and install shell completion.
 navigationOrder: 1
+enableSyntaxHighlighting: true
 ---
 
 # Usage

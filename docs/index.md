@@ -2,6 +2,7 @@
 title: MidoriAnki
 date: 2026-12-28
 description: A CLI that converts CSV files from Midori into Anki decks and imports them through AnkiConnect.
+enableSyntaxHighlighting: true
 ---
 
 # MidoriAnki

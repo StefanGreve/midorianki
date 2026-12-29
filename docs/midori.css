@@ -8,6 +8,7 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
         U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 @font-face {
     font-family: "Shippori Mincho";
     font-style: normal;
@@ -54,6 +55,7 @@ header {
     padding-block: 1.75rem 1rem;
     border-bottom: 1px solid var(--rule);
 }
+
 header ul {
     display: flex;
     flex-wrap: wrap;
@@ -63,23 +65,28 @@ header ul {
     padding: 0;
     list-style: none;
 }
+
 header li:first-child {
     margin-right: auto;
 }
+
 header a {
     color: var(--ink-soft);
     font-size: .95rem;
     text-decoration: none;
 }
+
 header a:hover {
     color: var(--accent);
 }
+
 header a[aria-current="page"] {
     color: var(--accent);
     font-weight: 700;
     text-decoration: underline 2px;
     text-underline-offset: .5em;
 }
+
 header li:first-child a {
     display: inline-flex;
     align-items: center;
@@ -88,6 +95,7 @@ header li:first-child a {
     font: 700 1.25rem/1 var(--font-display);
     text-decoration: none;
 }
+
 /* U+7DD1 is midori, green. */
 header li:first-child a::before {
     content: "\7DD1";
@@ -112,20 +120,24 @@ h1, h2, h3 {
     font: 700 1em/1.25 var(--font-display);
     text-wrap: balance;
 }
+
 h1 {
     margin: 0 0 1.5rem;
     font-size: clamp(2.2rem, 6vw, 3rem);
     letter-spacing: .01em;
 }
+
 h2 {
     margin: 3rem 0 .75rem;
     font-size: 1.6rem;
     scroll-margin-top: 1rem;
 }
+
 h3 {
     margin: 2rem 0 .5rem;
     font-size: 1.25rem;
 }
+
 p, ul, ol, dl {
     margin: 0 0 1.1rem;
 }
@@ -142,9 +154,11 @@ a {
     text-decoration-thickness: 1px;
     text-underline-offset: .2em;
 }
+
 a:hover {
     text-decoration-thickness: 2px;
 }
+
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -158,6 +172,7 @@ code {
     font-family: var(--font-mono);
     font-size: .86em;
 }
+
 pre {
     margin: 0 0 1.4rem;
     padding: 1rem 1.25rem;
@@ -167,10 +182,16 @@ pre {
     background: var(--paper-deep);
     line-height: 1.6;
 }
+
 pre code {
     padding: 0;
     background: none;
     font-size: .875rem;
+}
+
+.shiki,
+.shiki span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 nav.toc {
@@ -178,6 +199,7 @@ nav.toc {
     padding-block: .9rem;
     border-block: 1px solid var(--rule);
 }
+
 nav.toc::before {
     content: "Contents";
     display: block;
@@ -187,18 +209,22 @@ nav.toc::before {
     letter-spacing: .14em;
     text-transform: uppercase;
 }
+
 nav.toc ol {
     margin: 0;
     padding-left: 1.5rem;
 }
+
 nav.toc li::marker {
     color: var(--accent);
     font: 700 1em var(--font-display);
 }
+
 nav.toc a {
     color: var(--ink);
     text-decoration: none;
 }
+
 nav.toc a:hover {
     color: var(--accent);
     text-decoration: underline;
@@ -211,13 +237,16 @@ nav.toc a:hover {
     border-radius: .4rem;
     background: var(--accent-wash);
 }
+
 .markdown-alert-warning, .markdown-alert-caution {
     --accent: light-dark(#9a5b13, #e7b46c);
     --accent-wash: light-dark(#f3e7cf, #33281a);
 }
+
 .markdown-alert > :last-child {
     margin-bottom: 0;
 }
+
 .markdown-alert-title {
     display: flex;
     align-items: center;
@@ -229,6 +258,7 @@ nav.toc a:hover {
     letter-spacing: .12em;
     text-transform: uppercase;
 }
+
 .markdown-alert-title svg {
     flex: none;
     fill: currentColor;
@@ -240,6 +270,7 @@ table {
     border-collapse: collapse;
     font-size: .95rem;
 }
+
 th {
     padding: .5rem .75rem;
     border-bottom: 2px solid var(--ink);
@@ -249,12 +280,14 @@ th {
     text-align: left;
     text-transform: uppercase;
 }
+
 td {
     padding: .65rem .75rem;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
     overflow-wrap: anywhere;
 }
+
 th:first-child, td:first-child {
     padding-left: 0;
 }
@@ -265,6 +298,7 @@ body > hr {
     border: 0;
     border-top: 1px solid var(--rule);
 }
+
 body > footer {
     display: flex;
     flex-wrap: wrap;
@@ -274,6 +308,7 @@ body > footer {
     color: var(--ink-soft);
     font-size: .85rem;
 }
+
 body > footer ul {
     display: flex;
     flex-wrap: wrap;
@@ -282,9 +317,11 @@ body > footer ul {
     padding: 0;
     list-style: none;
 }
+
 body > footer a {
     color: var(--ink-soft);
 }
+
 body > footer a:hover {
     color: var(--accent);
 }
