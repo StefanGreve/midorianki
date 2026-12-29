@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Read the documentation
+    url: https://stefangreve.github.io/midorianki/
+    about: Usage, configuration and the development setup.
