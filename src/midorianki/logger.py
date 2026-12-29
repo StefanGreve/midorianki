@@ -71,7 +71,7 @@ def init_logger(enable_console_logger: bool) -> Logger:
         The configured package-root logger.
     """
     logger = logging.getLogger(__package__)
-    logger.setLevel(logging.INFO)
+    logger.setLevel(logging.DEBUG)
 
     if logger.handlers:
         return logger
@@ -93,7 +93,7 @@ def init_logger(enable_console_logger: bool) -> Logger:
 
     if enable_console_logger:
         console = Console()
-        _console_handler = BracketRichHandler(console=console, show_time=False, show_path=False)
+        _console_handler = BracketRichHandler(console=console, level=logging.INFO, show_time=False, show_path=False)
         _console_handler.setFormatter(logging.Formatter("%(message)s"))
         _console_handler.addFilter(lambda record: record.levelno < logging.ERROR)
         logger.addHandler(_console_handler)

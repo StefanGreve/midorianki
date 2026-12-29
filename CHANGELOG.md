@@ -11,6 +11,10 @@
 
 ### Changed
 
+- `convert` now gives the JA-EN note type a fixed ID and derives the deck ID from the deck name. Converting
+  the same CSV file again therefore updates the deck already in Anki, where each run previously created a new
+  note type and a new deck. Decks converted with earlier versions keep their random IDs, so the first import
+  after this update adds one more JA-EN note type and a separate deck.
 - File logging is now opt-in. Previously `error.log` was always written; it is now only produced when
   `MIDORIANKI_ENABLE_FILELOGGER=1`.
 

@@ -18,8 +18,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
 import csv
+import hashlib
 import logging
-import random
 from pathlib import Path
 
 import genanki
@@ -33,6 +33,9 @@ from rich.progress import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+# Anki identifies note types by ID: changing this value adds a second JA-EN note type on the next import.
+MODEL_ID = 2004970727
 
 
 def generate_model(model_name: str, model_id: int) -> genanki.Model:
@@ -82,6 +85,20 @@ def generate_model(model_name: str, model_id: int) -> genanki.Model:
     )
 
 
+def deck_id_for(name: str) -> int:
+    """
+    Derive a stable deck ID from the deck name.
+
+    Args:
+        name: Title of the deck.
+
+    Returns:
+        An ID in the range ``[2**30, 2**31)``, the same for every call with the same name.
+    """
+    digest = hashlib.sha256(name.encode("utf-8")).digest()
+    return (1 << 30) + int.from_bytes(digest[:4], "big") % (1 << 30)
+
+
 def export(
     file: str | Path, name: str, dest: str | Path, verbose: bool = False, logger: logging.Logger = _LOGGER
 ) -> int:
@@ -101,25 +118,23 @@ def export(
             logger, whose records propagate to the configured package logger.
 
     Returns:
-        The randomly generated model id.
+        The deck ID, derived from the deck name.
     """
     notes = []
-    model_id = random.randrange(1 << 30, 1 << 31)
+    model = generate_model("JA-EN", MODEL_ID)
 
     with open(file, encoding="utf-8") as file_handler:
         for row in csv.reader(file_handler):
-            notes.append(
-                genanki.Note(
-                    model=generate_model("JA-EN", model_id),
-                    fields=[row[0], row[1], row[2]],
-                )
-            )
+            notes.append(genanki.Note(model=model, fields=[row[0], row[1], row[2]]))
 
-    deck = genanki.Deck(model_id, name or Path(file).stem)
+    deck_title = name or Path(file).stem
+    deck_id = deck_id_for(deck_title)
+    deck = genanki.Deck(deck_id, deck_title)
+    logger.debug(f"Deck {deck_title!r} has ID {deck_id}, note type 'JA-EN' has ID {MODEL_ID}.")
     package = genanki.Package(deck)
 
     progress = Progress(
-        TextColumn("[bold blue]ID={task.fields[model_id]}"),
+        TextColumn("[bold blue]ID={task.fields[deck_id]}"),
         BarColumn(),
         TaskProgressColumn(),
         MofNCompleteColumn(),
@@ -131,7 +146,7 @@ def export(
         if verbose:
             progress.console.print(f"[bold]Convert {str(file)!r}[/]")
 
-        task = progress.add_task("", total=len(notes), model_id=model_id)
+        task = progress.add_task("", total=len(notes), deck_id=deck_id)
 
         for note in notes:
             deck.add_note(note)
@@ -142,4 +157,4 @@ def export(
 
     logger.info(f"Created {str(deck_name.name)!r} with {len(deck.notes)} new cards in {str(deck_name.parent)!r}.")
 
-    return model_id
+    return deck_id
