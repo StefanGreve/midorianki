@@ -1,4 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+/* Shippori Mincho 700: the Latin subset, plus U+7DD1 for the seal. Licensed under the OFL, see fonts/. */
+@font-face {
+    font-family: "Shippori Mincho";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/shippori-mincho-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Shippori Mincho";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/shippori-mincho-700-seal.woff2") format("woff2");
+    unicode-range: U+7DD1;
+}
 
 /* Matcha Washi: one calm column on washi paper, inked in matcha green. */
 :root {
@@ -11,8 +28,8 @@
     --accent-wash: light-dark(#e2ead0, #253019);
     --rule: light-dark(#d7d4c0, #343b2c);
     --font-display: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
-    --font-text: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --font-text: system-ui, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
     --measure: 44rem;
 }
 
@@ -55,7 +72,7 @@ header li:first-child a {
     align-items: center;
     gap: .6rem;
     color: var(--ink);
-    font: 800 1.25rem/1 var(--font-display);
+    font: 700 1.25rem/1 var(--font-display);
     text-decoration: none;
 }
 /* U+7DD1 is midori, green. */
@@ -68,15 +85,15 @@ header li:first-child a::before {
     border-radius: .3rem;
     background: var(--accent);
     color: var(--paper);
-    font: 800 1.05rem/1 var(--font-display);
+    font: 700 1.05rem/1 var(--font-display);
 }
 
 main { flex: 1; min-width: 0; padding-block: 2.5rem 3rem; }
 
-h1, h2, h3 { color: var(--ink); font-family: var(--font-display); line-height: 1.25; text-wrap: balance; }
-h1 { margin: 0 0 1.5rem; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 800; letter-spacing: .01em; }
-h2 { margin: 3rem 0 .75rem; font-size: 1.6rem; font-weight: 600; scroll-margin-top: 1rem; }
-h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; font-weight: 600; }
+h1, h2, h3 { color: var(--ink); font: 700 1em/1.25 var(--font-display); text-wrap: balance; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(2.2rem, 6vw, 3rem); letter-spacing: .01em; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.6rem; scroll-margin-top: 1rem; }
+h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; }
 p, ul, ol, dl { margin: 0 0 1.1rem; }
 
 img { display: block; max-width: 100%; height: auto; border-radius: .4rem; }
@@ -114,7 +131,7 @@ nav.toc::before {
     text-transform: uppercase;
 }
 nav.toc ol { margin: 0; padding-left: 1.5rem; }
-nav.toc li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 800; }
+nav.toc li::marker { color: var(--accent); font: 700 1em var(--font-display); }
 nav.toc a { color: var(--ink); text-decoration: none; }
 nav.toc a:hover { color: var(--accent); text-decoration: underline; }
 
