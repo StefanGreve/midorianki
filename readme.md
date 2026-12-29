@@ -1,5 +1,3 @@
-<div align="center">
-
 # MidoriAnki
 
 [![Build][build-badge]][build-workflow]
@@ -11,7 +9,6 @@
 [![Python][python-badge]][python-download]
 ![Platform][platform-badge]
 [![License][license-badge]][license]
-</div>
 
 This project is a CLI that converts CSV files from
 [Midori](https://apps.apple.com/us/app/midori-japanese-dictionary/id385231773)
@@ -47,6 +44,6 @@ For the usage, the configuration and the development setup, see the
 [pypi-project]: https://pypi.org/project/midorianki/
 [python-badge]: https://img.shields.io/pypi/pyversions/midorianki
 [python-download]: https://www.python.org/downloads/
-[platform-badge]: https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey
-[license-badge]: https://img.shields.io/github/license/StefanGreve/midorianki?color=green
+[platform-badge]: https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey
+[license-badge]: https://img.shields.io/github/license/StefanGreve/midorianki
 [license]: LICENSE
