@@ -35,6 +35,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/StefanGreve/midorianki"
+Documentation = "https://stefangreve.github.io/midorianki/"
 "Source Code" = "https://github.com/StefanGreve/midorianki"
 "Bug Reports" = "https://github.com/StefanGreve/midorianki/issues"
 Changelog = "https://github.com/StefanGreve/midorianki/blob/master/CHANGELOG.md"
