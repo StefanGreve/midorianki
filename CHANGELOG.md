@@ -7,7 +7,7 @@
 - Releases are now published on [PyPI](https://pypi.org/project/midorianki/). Install the application with
   `uv tool install midorianki`.
 - A `MIDORIANKI_ENABLE_FILELOGGER` environment variable. Set it to `1` to write detailed records to
-  `error.log`; when unset, no log file is written.
+  `midorianki.log`; when unset, no log file is written.
 
 ### Changed
 
@@ -17,6 +17,8 @@
   after this update adds one more JA-EN note type and a separate deck.
 - File logging is now opt-in. Previously `error.log` was always written; it is now only produced when
   `MIDORIANKI_ENABLE_FILELOGGER=1`.
+- The log file is renamed from `error.log` to `midorianki.log`, since it records messages of every level, not
+  only errors. An `error.log` left behind by earlier versions is not removed.
 
 ## Version 4.0.0 (28 Aug 2026)
 

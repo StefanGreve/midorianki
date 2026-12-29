@@ -14,7 +14,7 @@ The following environment variables adjust the application's behavior:
 
 | Variable                       | Value | Effect                                                                                                                                                                    |
 | ------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MIDORIANKI_ENABLE_FILELOGGER` | `1`   | Enables the file logger, which writes detailed records to `error.log`. When unset (or any other value), no log file is written. Console and stderr output are unaffected. |
+| `MIDORIANKI_ENABLE_FILELOGGER` | `1`   | Enables the file logger, which writes detailed records to `midorianki.log`. When unset (or any other value), no log file is written. Console and stderr output are unaffected. |
 
 Enable it before invoking the application:
 
@@ -30,10 +30,10 @@ midorianki convert --path ./test.csv
 
 ## Log file
 
-The `error.log` file is written to a platform-specific application directory:
+The `midorianki.log` file is written to a platform-specific application directory:
 
-| Platform | Location                                             |
-| -------- | ---------------------------------------------------- |
-| Windows  | `%LOCALAPPDATA%\midorianki\error.log`                |
-| macOS    | `~/Library/Application Support/midorianki/error.log` |
-| Other    | `~/.config/midorianki/error.log`                     |
+| Platform | Location                                                  |
+| -------- | --------------------------------------------------------- |
+| Windows  | `%LOCALAPPDATA%\midorianki\midorianki.log`                |
+| macOS    | `~/Library/Application Support/midorianki/midorianki.log` |
+| Other    | `~/.config/midorianki/midorianki.log`                     |

@@ -80,6 +80,6 @@ body:
     attributes:
       label: Log Output
       description: >-
-        Run the command again with `MIDORIANKI_ENABLE_FILELOGGER=1` and paste the relevant part of `error.log`. See
+        Run the command again with `MIDORIANKI_ENABLE_FILELOGGER=1` and paste the relevant part of `midorianki.log`. See
         the configuration page of the documentation for its location.
       render: text

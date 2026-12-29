@@ -56,8 +56,9 @@ def init_logger(enable_console_logger: bool) -> Logger:
     Configure and return the package-root logger.
 
     An error handler that reports errors to stderr is always attached. A file
-    handler that writes detailed records to ``error.log`` is attached only when
-    the ``MIDORIANKI_ENABLE_FILELOGGER`` environment variable is set to ``"1"``.
+    handler that writes detailed records to ``midorianki.log`` is attached only
+    when the ``MIDORIANKI_ENABLE_FILELOGGER`` environment variable is set to
+    ``"1"``.
     Handlers are attached to the package-root logger so that records from any
     submodule (``getLogger(__name__)``) propagate up to them.
 
@@ -77,7 +78,7 @@ def init_logger(enable_console_logger: bool) -> Logger:
         return logger
 
     if os.environ.get("MIDORIANKI_ENABLE_FILELOGGER") == "1":
-        log_file_path = get_resource_path(__package__) / "error.log"
+        log_file_path = get_resource_path(__package__) / "midorianki.log"
         _file_handler = logging.FileHandler(log_file_path)
         _file_handler.setFormatter(
             logging.Formatter(
