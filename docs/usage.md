@@ -21,7 +21,7 @@ midorianki convert --path <csv> [--name <string>] [--dest <path>]
 ```
 
 The deck name defaults to the file stem of the CSV file if `--name` is not specified. The default target directory
-is always the current working directory.
+is the current working directory.
 
 Pass `--no-verbose` before the command to silence status output. Errors are still reported. It is a global flag,
 so it must precede the subcommand:
