@@ -1,0 +1,34 @@
+version: 2
+
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 8 1 */2 *"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-patch
+    groups:
+      development:
+        patterns:
+          - prek
+          - ruff
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 8 1 */2 *"
+      timezone: Europe/Berlin
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-patch
+    groups:
+      actions:
+        patterns:
+          - "*"
