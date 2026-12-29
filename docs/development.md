@@ -2,6 +2,7 @@
 title: Development
 date: 2026-12-28
 description: Set up a development environment, locally or in the dev container, and run the Make targets.
+navigationOrder: 3
 ---
 
 # Development
