@@ -4,6 +4,8 @@
 
 ### Added
 
+- Releases are now published on [PyPI](https://pypi.org/project/midorianki/). Install the application with
+  `uv tool install midorianki`.
 - A `MIDORIANKI_ENABLE_FILELOGGER` environment variable. Set it to `1` to write detailed records to
   `error.log`; when unset, no log file is written.
 

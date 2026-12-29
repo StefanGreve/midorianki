@@ -18,6 +18,12 @@ APKG decks. You can also use your own CSV files as long as they follow the `kanj
 [`uv`](https://docs.astral.sh/uv/) installs the application in an isolated environment:
 
 ```bash
+uv tool install midorianki
+```
+
+For the unreleased state of the `master` branch, install from Git instead:
+
+```bash
 uv tool install git+https://github.com/StefanGreve/midorianki.git
 ```
 

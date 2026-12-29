@@ -27,7 +27,7 @@ files as long as they follow the `kanji,kana,meaning` convention mandated by the
 Python application in an isolated environment:
 
 ```bash
-uv tool install git+https://github.com/StefanGreve/midorianki.git
+uv tool install midorianki
 ```
 
 For the usage, the configuration and the development setup, see the
