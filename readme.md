@@ -6,7 +6,8 @@
 [![CodeQL][codeql-badge]][codeql-workflow]
 [![Documentation][docs-badge]][docs-site]
 [![Release][release-badge]][release-workflow]
-[![Version][version-badge]][releases]
+[![PyPI Publish][pypi-publish-badge]][pypi-publish-workflow]
+[![PyPI][pypi-badge]][pypi-project]
 [![Python][python-badge]][python-download]
 ![Platform][platform-badge]
 [![License][license-badge]][license]
@@ -40,9 +41,11 @@ For the usage, the configuration and the development setup, see the
 [docs-site]: https://stefangreve.github.io/midorianki/
 [release-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/python-release.yml/badge.svg?event=push
 [release-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/python-release.yml
-[version-badge]: https://img.shields.io/github/v/release/StefanGreve/midorianki
-[releases]: https://github.com/StefanGreve/midorianki/releases
-[python-badge]: https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB
+[pypi-publish-badge]: https://github.com/StefanGreve/midorianki/actions/workflows/pypi-publish.yml/badge.svg?event=push
+[pypi-publish-workflow]: https://github.com/StefanGreve/midorianki/actions/workflows/pypi-publish.yml
+[pypi-badge]: https://img.shields.io/pypi/v/midorianki
+[pypi-project]: https://pypi.org/project/midorianki/
+[python-badge]: https://img.shields.io/pypi/pyversions/midorianki
 [python-download]: https://www.python.org/downloads/
 [platform-badge]: https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey
 [license-badge]: https://img.shields.io/github/license/StefanGreve/midorianki?color=green

@@ -1,0 +1,75 @@
+name: PyPI Publish
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Distributions
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check the Tag Against the Project Version
+        run: |
+          PROJECT_VERSION="$(uv version --short)"
+          uv run --isolated --no-project --with packaging python -I -c '
+          import sys
+          from packaging.version import Version
+          tag, project = sys.argv[1:]
+          if Version(tag) != Version(project):
+              sys.exit(f"Tag {tag} does not match the project version {project} in pyproject.toml")
+          ' "$GITHUB_REF_NAME" "$PROJECT_VERSION"
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Smoke Test the Wheel
+        run: uv run --isolated --no-project --with dist/*.whl midorianki --version
+
+      - name: Smoke Test the sdist
+        run: uv run --isolated --no-project --with dist/*.tar.gz midorianki --version
+
+      - name: Upload Distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    needs: build
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/midorianki/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download Distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish Distributions
+        uses: pypa/gh-action-pypi-publish@release/v1
