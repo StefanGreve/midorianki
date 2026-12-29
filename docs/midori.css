@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+
+/* Matcha Washi: one calm column on washi paper, inked in matcha green. */
+:root {
+    color-scheme: light dark;
+    --paper: light-dark(#f4f3ea, #151912);
+    --paper-deep: light-dark(#ebe9da, #1d2219);
+    --ink: light-dark(#24291f, #e4e5d7);
+    --ink-soft: light-dark(#5e6455, #a6ab96);
+    --accent: light-dark(#4d7a26, #a8cc7c);
+    --accent-wash: light-dark(#e2ead0, #253019);
+    --rule: light-dark(#d7d4c0, #343b2c);
+    --font-display: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+    --font-text: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --measure: 44rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: calc(var(--measure) + 2rem);
+    margin: 0 auto;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.75 var(--font-text);
+}
+
+header { padding-block: 1.75rem 1rem; border-bottom: 1px solid var(--rule); }
+header ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+header li:first-child { margin-right: auto; }
+header a { color: var(--ink-soft); font-size: .95rem; text-decoration: none; }
+header a:hover { color: var(--accent); }
+header a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline 2px;
+    text-underline-offset: .5em;
+}
+header li:first-child a {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--ink);
+    font: 800 1.25rem/1 var(--font-display);
+    text-decoration: none;
+}
+/* U+7DD1 is midori, green. */
+header li:first-child a::before {
+    content: "\7DD1";
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: .3rem;
+    background: var(--accent);
+    color: var(--paper);
+    font: 800 1.05rem/1 var(--font-display);
+}
+
+main { flex: 1; min-width: 0; padding-block: 2.5rem 3rem; }
+
+h1, h2, h3 { color: var(--ink); font-family: var(--font-display); line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 800; letter-spacing: .01em; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.6rem; font-weight: 600; scroll-margin-top: 1rem; }
+h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; font-weight: 600; }
+p, ul, ol, dl { margin: 0 0 1.1rem; }
+
+img { display: block; max-width: 100%; height: auto; border-radius: .4rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+code {
+    padding: .1em .35em;
+    border-radius: .25rem;
+    background: var(--accent-wash);
+    font-family: var(--font-mono);
+    font-size: .86em;
+}
+pre {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: .4rem;
+    background: var(--paper-deep);
+    line-height: 1.6;
+}
+pre code { padding: 0; background: none; font-size: .875rem; }
+
+nav.toc { margin: 0 0 2.5rem; padding-block: .9rem; border-block: 1px solid var(--rule); }
+nav.toc::before {
+    content: "Contents";
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--ink-soft);
+    font: 700 .75rem/1.5 var(--font-text);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+nav.toc ol { margin: 0; padding-left: 1.5rem; }
+nav.toc li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 800; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+.markdown-alert {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: .4rem;
+    background: var(--accent-wash);
+}
+.markdown-alert-warning, .markdown-alert-caution {
+    --accent: light-dark(#9a5b13, #e7b46c);
+    --accent-wash: light-dark(#f3e7cf, #33281a);
+}
+.markdown-alert > :last-child { margin-bottom: 0; }
+.markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .4rem;
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.markdown-alert-title svg { flex: none; fill: currentColor; }
+
+table { width: 100%; margin: 0 0 1.4rem; border-collapse: collapse; font-size: .95rem; }
+th {
+    padding: .5rem .75rem;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink-soft);
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-align: left;
+    text-transform: uppercase;
+}
+td { padding: .65rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+th:first-child, td:first-child { padding-left: 0; }
+
+body > hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--rule); }
+body > footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding-block: 1.25rem 2rem;
+    color: var(--ink-soft);
+    font-size: .85rem;
+}
+body > footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
+body > footer a { color: var(--ink-soft); }
+body > footer a:hover { color: var(--accent); }

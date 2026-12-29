@@ -1,3 +1,6 @@
+# Gelyn output of the documentation
+_docs/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

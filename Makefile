@@ -1,13 +1,14 @@
 PROJECT = midorianki
+SITE_CONFIG = docs/gelyn.json
 
 # Without SHELL, make on Windows runs recipes with any sh.exe on PATH, such as Git's.
 ifeq ($(OS),Windows_NT)
 SHELL := cmd.exe
 NULL = nul
-DELETE_DIST = if exist dist rmdir /s /q dist
+DELETE_DIRECTORY = if exist $(1) rmdir /s /q $(1)
 else
 NULL = /dev/null
-DELETE_DIST = rm -rf dist
+DELETE_DIRECTORY = rm -rf $(1)
 endif
 
 # Succeeds whether or not the tool is installed.
@@ -36,10 +37,18 @@ lint:
 	uv run ruff check
 	uv run ruff format --check
 
+docs:
+ifeq ($(serve),true)
+	gelyn serve --config $(SITE_CONFIG) --launch-browser
+else
+	gelyn build --config $(SITE_CONFIG)
+endif
+
 clean:
-	$(DELETE_DIST)
+	$(call DELETE_DIRECTORY,dist)
+	$(call DELETE_DIRECTORY,_docs)
 	$(UNINSTALL_TOOL)
 
-.PHONY: setup build install lint clean
+.PHONY: setup build install lint docs clean
 
 $(V).SILENT:

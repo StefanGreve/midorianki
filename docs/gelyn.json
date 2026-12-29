@@ -1,0 +1,31 @@
+{
+  "$schema": "https://stefangreve.github.io/gelyn/schema.json",
+  "Title": "MidoriAnki",
+  "Language": "en",
+  "Author": "Stefan Greve",
+  "Description": "A CLI that converts CSV files from Midori into Anki decks and imports them through AnkiConnect.",
+  "Theme": null,
+  "EnableSitemap": true,
+  "EnableLlmsTxt": true,
+  "FooterLinks": [
+    {
+      "Label": "GitHub",
+      "Url": "https://github.com/StefanGreve/midorianki"
+    },
+    {
+      "Label": "Releases",
+      "Url": "https://github.com/StefanGreve/midorianki/releases"
+    },
+    {
+      "Label": "Anki",
+      "Url": "https://apps.ankiweb.net/"
+    }
+  ],
+  "ContentDirectory": "docs",
+  "OutputDirectory": "_docs",
+  "ExcludePatterns": [
+    ".DS_Store",
+    "*.html",
+    "gelyn.json"
+  ]
+}
