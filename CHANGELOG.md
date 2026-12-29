@@ -31,8 +31,10 @@
 - The log file is renamed from `error.log` to `midorianki.log`, since it records messages of every level, not
   only errors. An `error.log` left behind by earlier versions is not removed.
 - Moved the usage, configuration and development instructions from the readme into the documentation site.
-- Bumped the GitHub Actions workflows: `actions/checkout` from v5 to v7, and `astral-sh/setup-uv` from v5 to
-  v10.4.2. `setup-uv` is pinned to an exact version, since it no longer publishes major version tags.
+- Bumped the GitHub Actions workflows: `actions/checkout` from v5 to v7, `astral-sh/setup-uv` from v5 to
+  v10.4.2, and `softprops/action-gh-release` from v2 to v3. `setup-uv` is pinned to an exact version, since it
+  no longer publishes major version tags.
+- Release candidate tags such as `v4.1.0-rc.1` now create a GitHub prerelease instead of a regular release.
 - The workflows declare the token permissions they need, and no longer keep the Git token after checkout.
 
 ## Version 4.0.0 (28 Aug 2026)
