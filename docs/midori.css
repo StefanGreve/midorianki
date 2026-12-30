@@ -109,6 +109,192 @@ header li:first-child a::before {
     font: 700 1.05rem/1 var(--font-display);
 }
 
+/* The mobile navbar applies only once navbar.js has added its button: without the script, the header above stays. */
+header > button {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    body:has(> header > button[aria-expanded="true"]) {
+        overflow: hidden;
+    }
+
+    header:has(> button) {
+        --bar-left: max(1rem, env(safe-area-inset-left, 0px));
+        --bar-right: max(1rem, env(safe-area-inset-right, 0px));
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 3.5rem;
+        height: 3.5rem;
+        margin-inline: calc(-1 * var(--bar-left)) calc(-1 * var(--bar-right));
+        padding: 0 var(--bar-right) 0 var(--bar-left);
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+    }
+
+    header:has(> button[aria-expanded="true"])::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgb(8 10 6 / .45);
+    }
+
+    header:has(> button) > nav {
+        grid-area: 1 / 1 / 2 / 3;
+        align-self: start;
+    }
+
+    header > button {
+        z-index: 1;
+        display: inline-flex;
+        grid-area: 1 / 2;
+        align-self: center;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        margin-right: -.6rem;
+        padding: 0;
+        border: 0;
+        border-radius: .4rem;
+        background: none;
+        color: var(--ink);
+        cursor: pointer;
+    }
+
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        display: block;
+        width: 1.25rem;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .menu-icon {
+        position: relative;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .menu-icon::before {
+        top: -6px;
+    }
+
+    .menu-icon::after {
+        top: 6px;
+    }
+
+    header > button[aria-expanded="true"] .menu-icon {
+        background-color: transparent;
+    }
+
+    header > button[aria-expanded="true"] .menu-icon::before {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    header > button[aria-expanded="true"] .menu-icon::after {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    header:has(> button) ul {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: 3.5rem;
+        align-items: center;
+        gap: 0;
+    }
+
+    header:has(> button[aria-expanded="true"]) ul {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(18rem, 82vw);
+        align-content: start;
+        padding: 0 var(--bar-right) env(safe-area-inset-bottom, 0px) 1.25rem;
+        overflow-y: auto;
+        background: var(--paper);
+        box-shadow: -1rem 0 2rem rgb(0 0 0 / .25);
+        animation: drawer-in .22s ease-out;
+    }
+
+    header:has(> button) li:first-child {
+        margin: 0;
+    }
+
+    header:has(> button) li:first-child a {
+        font-size: 1.15rem;
+    }
+
+    header:has(> button) li:first-child a::before {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: .95rem;
+    }
+
+    header:has(> button[aria-expanded="false"]) li:not(:first-child) {
+        display: none;
+    }
+
+    header:has(> button) li:not(:first-child) {
+        border-top: 1px solid var(--rule);
+    }
+
+    header:has(> button) li:not(:first-child) a {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        min-height: 3rem;
+        color: var(--ink);
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    header:has(> button) li:not(:first-child) a::before {
+        content: "";
+        flex: none;
+        width: .45rem;
+        height: .45rem;
+        border-radius: 50%;
+        background: transparent;
+    }
+
+    header:has(> button) li:not(:first-child) a[aria-current="page"] {
+        color: var(--accent);
+    }
+
+    header:has(> button) li:not(:first-child) a[aria-current="page"]::before {
+        background: var(--accent);
+    }
+}
+
+@keyframes drawer-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        transition: none;
+    }
+
+    header ul {
+        animation: none !important;
+    }
+}
+
 main {
     flex: 1;
     min-width: 0;
