@@ -11,9 +11,6 @@ NULL = /dev/null
 DELETE_DIRECTORY = rm -rf $(1)
 endif
 
-# Succeeds whether or not the tool is installed.
-UNINSTALL_TOOL = uv tool uninstall $(PROJECT) >$(NULL) 2>&1 || exit 0
-
 setup:
 	: the runtime and dev dependencies
 	uv sync --all-groups
@@ -33,6 +30,10 @@ install:
 	: the local source as a global tool, rebuilt although its version is unchanged
 	uv tool install --reinstall .
 
+uninstall:
+	: the global tool, if it is installed
+	uv tool uninstall $(PROJECT) >$(NULL) 2>&1 || exit 0
+
 lint:
 	uv run ruff check
 	uv run ruff format --check
@@ -44,11 +45,10 @@ else
 	gelyn build --config $(SITE_CONFIG)
 endif
 
-clean:
+clean: uninstall
 	$(call DELETE_DIRECTORY,dist)
 	$(call DELETE_DIRECTORY,_docs)
-	$(UNINSTALL_TOOL)
 
-.PHONY: setup build install lint docs clean
+.PHONY: setup build install uninstall lint docs clean
 
 $(V).SILENT:

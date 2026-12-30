@@ -1,6 +1,7 @@
 ---
 title: Development
 date: 2026-12-28
+revised: 2026-12-30
 description: Set up a development environment, locally or in the dev container, and run the Make targets.
 navigationOrder: 3
 enableSyntaxHighlighting: true
@@ -36,6 +37,7 @@ host. Inside the container, `127.0.0.1` refers to the container itself. To reach
 make lint             # ruff check, and ruff format --check
 make build            # sdist and wheel in dist/
 make install          # the local source as a global uv tool
+make uninstall        # removes the global uv tool
 make docs             # this documentation in _docs/
 make docs serve=true  # the same, served and opened in the browser
 make clean            # removes dist/, _docs/ and the global uv tool
