@@ -1,7 +1,6 @@
 /* Shippori Mincho 700: the Latin subset, plus U+7DD1 for the seal. Licensed under the OFL, see fonts/. */
 @font-face {
     font-family: "Shippori Mincho";
-    font-style: normal;
     font-weight: 700;
     font-display: swap;
     src: url("fonts/shippori-mincho-700-latin.woff2") format("woff2");
@@ -11,7 +10,6 @@
 
 @font-face {
     font-family: "Shippori Mincho";
-    font-style: normal;
     font-weight: 700;
     font-display: swap;
     src: url("fonts/shippori-mincho-700-seal.woff2") format("woff2");
@@ -21,6 +19,7 @@
 /* Matcha Washi: one calm column on washi paper, inked in matcha green. */
 :root {
     color-scheme: light dark;
+    scroll-padding-top: 1rem;
     --paper: light-dark(#f4f3ea, #151912);
     --paper-deep: light-dark(#ebe9da, #1d2219);
     --ink: light-dark(#24291f, #e4e5d7);
@@ -44,8 +43,7 @@ body {
     min-height: 100dvh;
     max-width: calc(var(--measure) + 2rem);
     margin: 0 auto;
-    padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-inline: 1rem;
     background: var(--paper);
     color: var(--ink);
     font: 400 1.0625rem/1.75 var(--font-text);
@@ -109,200 +107,12 @@ header li:first-child a::before {
     font: 700 1.05rem/1 var(--font-display);
 }
 
-/* The mobile navbar applies only once navbar.js has added its button: without the script, the header above stays. */
-header > button {
-    display: none;
-}
-
-@media (max-width: 40rem) {
-    body:has(> header > button[aria-expanded="true"]) {
-        overflow: hidden;
-    }
-
-    header:has(> button) {
-        --bar-left: max(1rem, env(safe-area-inset-left, 0px));
-        --bar-right: max(1rem, env(safe-area-inset-right, 0px));
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-rows: 3.5rem;
-        height: 3.5rem;
-        margin-inline: calc(-1 * var(--bar-left)) calc(-1 * var(--bar-right));
-        padding: 0 var(--bar-right) 0 var(--bar-left);
-        border-bottom: 1px solid var(--rule);
-        background: var(--paper);
-    }
-
-    header:has(> button[aria-expanded="true"])::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: rgb(8 10 6 / .45);
-    }
-
-    header:has(> button) > nav {
-        grid-area: 1 / 1 / 2 / 3;
-        align-self: start;
-    }
-
-    header > button {
-        z-index: 1;
-        display: inline-flex;
-        grid-area: 1 / 2;
-        align-self: center;
-        align-items: center;
-        justify-content: center;
-        min-width: 2.75rem;
-        height: 2.75rem;
-        margin-right: -.6rem;
-        padding: 0;
-        border: 0;
-        border-radius: .4rem;
-        background: none;
-        color: var(--ink);
-        cursor: pointer;
-    }
-
-    .menu-icon,
-    .menu-icon::before,
-    .menu-icon::after {
-        display: block;
-        width: 1.25rem;
-        height: 2px;
-        border-radius: 1px;
-        background: currentColor;
-        transition: transform .2s ease, background-color .2s ease;
-    }
-
-    .menu-icon {
-        position: relative;
-    }
-
-    .menu-icon::before,
-    .menu-icon::after {
-        content: "";
-        position: absolute;
-        left: 0;
-    }
-
-    .menu-icon::before {
-        top: -6px;
-    }
-
-    .menu-icon::after {
-        top: 6px;
-    }
-
-    header > button[aria-expanded="true"] .menu-icon {
-        background-color: transparent;
-    }
-
-    header > button[aria-expanded="true"] .menu-icon::before {
-        transform: translateY(6px) rotate(45deg);
-    }
-
-    header > button[aria-expanded="true"] .menu-icon::after {
-        transform: translateY(-6px) rotate(-45deg);
-    }
-
-    header:has(> button) ul {
-        display: grid;
-        grid-template-columns: 100%;
-        grid-template-rows: 3.5rem;
-        align-items: center;
-        gap: 0;
-    }
-
-    header:has(> button[aria-expanded="true"]) ul {
-        position: fixed;
-        inset: 0 0 0 auto;
-        width: min(18rem, 82vw);
-        align-content: start;
-        padding: 0 var(--bar-right) env(safe-area-inset-bottom, 0px) 1.25rem;
-        overflow-y: auto;
-        background: var(--paper);
-        box-shadow: -1rem 0 2rem rgb(0 0 0 / .25);
-        animation: drawer-in .22s ease-out;
-    }
-
-    header:has(> button) li:first-child {
-        margin: 0;
-    }
-
-    header:has(> button) li:first-child a {
-        font-size: 1.15rem;
-    }
-
-    header:has(> button) li:first-child a::before {
-        width: 1.75rem;
-        height: 1.75rem;
-        font-size: .95rem;
-    }
-
-    header:has(> button[aria-expanded="false"]) li:not(:first-child) {
-        display: none;
-    }
-
-    header:has(> button) li:not(:first-child) {
-        border-top: 1px solid var(--rule);
-    }
-
-    header:has(> button) li:not(:first-child) a {
-        display: flex;
-        align-items: center;
-        gap: .7rem;
-        min-height: 3rem;
-        color: var(--ink);
-        font-size: 1rem;
-        text-decoration: none;
-    }
-
-    header:has(> button) li:not(:first-child) a::before {
-        content: "";
-        flex: none;
-        width: .45rem;
-        height: .45rem;
-        border-radius: 50%;
-        background: transparent;
-    }
-
-    header:has(> button) li:not(:first-child) a[aria-current="page"] {
-        color: var(--accent);
-    }
-
-    header:has(> button) li:not(:first-child) a[aria-current="page"]::before {
-        background: var(--accent);
-    }
-}
-
-@keyframes drawer-in {
-    from {
-        transform: translateX(100%);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .menu-icon,
-    .menu-icon::before,
-    .menu-icon::after {
-        transition: none;
-    }
-
-    header ul {
-        animation: none !important;
-    }
-}
-
 main {
     flex: 1;
-    min-width: 0;
     padding-block: 2.5rem 3rem;
 }
 
 h1, h2, h3 {
-    color: var(--ink);
     font: 700 1em/1.25 var(--font-display);
     text-wrap: balance;
 }
@@ -316,7 +126,6 @@ h1 {
 h2 {
     margin: 3rem 0 .75rem;
     font-size: 1.6rem;
-    scroll-margin-top: 1rem;
 }
 
 h3 {
@@ -348,7 +157,6 @@ a:hover {
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 2px;
 }
 
 code {
@@ -479,7 +287,6 @@ th:first-child, td:first-child {
 }
 
 body > hr {
-    width: 100%;
     margin: 0;
     border: 0;
     border-top: 1px solid var(--rule);
@@ -512,7 +319,120 @@ body > footer a:hover {
     color: var(--accent);
 }
 
+/* Phone width. The navbar applies only once midori.js has added its button: without the script, the header keeps
+   its wide layout. */
+header > button {
+    display: none;
+}
+
 @media (max-width: 40rem) {
+    :root {
+        scroll-padding-top: 4.5rem;
+    }
+
+    body:has(> header > [aria-expanded="true"]) {
+        overflow: hidden;
+    }
+
+    header:has(> button) {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 3.5rem;
+        margin-inline: -1rem;
+        padding: 0 1rem;
+        background: var(--paper);
+    }
+
+    header:has(> [aria-expanded="true"])::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgb(8 10 6 / .45);
+    }
+
+    header > button {
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-right: -.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: .4rem;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        width: 1.25rem;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+    }
+
+    .menu-icon {
+        position: relative;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        translate: 0 -6px;
+    }
+
+    .menu-icon::after {
+        translate: 0 6px;
+    }
+
+    [aria-expanded="true"] .menu-icon {
+        background: transparent;
+    }
+
+    [aria-expanded="true"] .menu-icon::before {
+        translate: none;
+        rotate: 45deg;
+    }
+
+    [aria-expanded="true"] .menu-icon::after {
+        translate: none;
+        rotate: -45deg;
+    }
+
+    header:has(> [aria-expanded="false"]) li + li {
+        display: none;
+    }
+
+    header:has(> [aria-expanded="true"]) ul {
+        position: fixed;
+        inset: 0 0 0 auto;
+        display: grid;
+        grid-template-rows: 3.5rem;
+        align-content: start;
+        gap: 0;
+        width: min(18rem, 82vw);
+        padding-inline: 1.25rem;
+        overflow-y: auto;
+        background: var(--paper);
+        box-shadow: -1rem 0 2rem rgb(0 0 0 / .25);
+    }
+
+    header:has(> [aria-expanded="true"]) li + li a {
+        display: flex;
+        align-items: center;
+        min-height: 3rem;
+        border-top: 1px solid var(--rule);
+    }
+
     body > footer {
         flex-direction: column;
         align-items: center;
@@ -521,5 +441,23 @@ body > footer a:hover {
 
     body > footer ul {
         justify-content: center;
+    }
+}
+
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        transition: .2s;
+    }
+
+    header:has(> [aria-expanded="true"]) ul {
+        animation: drawer-in .2s ease-out;
+    }
+}
+
+@keyframes drawer-in {
+    from {
+        translate: 100%;
     }
 }
